@@ -3,6 +3,5 @@ node_modules/
 *.log
 docs/superpowers/
 docs/design/
-docs/plans/
 .superpowers/
 .idea/
