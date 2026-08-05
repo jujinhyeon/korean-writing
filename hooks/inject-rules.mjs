@@ -10,7 +10,7 @@ import { S1_PATTERNS } from '../lib/prose-checks.js'
 const forbidden = S1_PATTERNS.map(p => `- \`${p.name}\``).join('\n')
 
 // 비-S1 최상위 신호. 결정론이 아니라 큐레이션한 소수다. 주입은 오탐을 못 내니(게이트가
-// 아니다) S1을 넘어 방어해도 안전하다. 규칙 본문 R2·R4와 S2_MARKERS에 대응하므로,
+// 아니다) S1을 넘어 방어해도 안전하다. 규칙 본문 R2·R4에 대응하므로,
 // 이 목록을 고칠 땐 그쪽도 함께 본다(파일 게이트는 여전히 S1만 검사한다).
 process.stdout.write(
   `[korean-writing] 한국어로 글을 쓸 때 다음 S1 패턴은 코드 블록 밖 본문에 쓰지 않는다. ` +
