@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
 
 const skill = readFileSync(new URL('../skills/writing-korean/SKILL.md', import.meta.url), 'utf8')
 
@@ -53,4 +53,45 @@ test('writing-korean: 워크플로우 잔재 없음', () => {
 
 test('writing-korean: 용어 규칙 — 사용자 대면 텍스트에 "산문" 금지', () => {
   assert.ok(!skill.includes('산문'), '"산문" 표현 금지 (도메인 용어는 한국어 글쓰기)')
+})
+
+test('writing-korean: 실행 계약 4항목 (agentskills 스킬 델타 축)', () => {
+  assert.ok(/##\s*입력·주체·출력/.test(skill), '실행 계약 절')
+  for (const k of ['**입력**', '**주체**', '**출력**', '**경로 기준**']) {
+    assert.ok(skill.includes(k), `${k} 명시`)
+  }
+  assert.ok(skill.includes('CLAUDE_PLUGIN_ROOT'), '경로 기준이 플러그인 루트로 고정')
+})
+
+test('writing-korean: 핵심 수리 규칙이 금지 목록보다 앞에 온다', () => {
+  const repair = skill.indexOf('핵심 수리 규칙')
+  const r1 = skill.indexOf('## R1.')
+  assert.ok(repair > 0, '핵심 수리 규칙 절 존재')
+  assert.ok(repair < r1, '수리 규칙이 R1 금지 목록보다 앞')
+  assert.ok(/행위자를 주어 자리에 놓고, 행위를 동사로 되돌린다/.test(skill), '생성 규칙 한 줄')
+})
+
+test('writing-korean: R2~R7이 결함·처방 쌍을 갖는다', () => {
+  for (const r of ['R2', 'R3', 'R4', 'R5', 'R6', 'R7']) {
+    const start = skill.indexOf(`## ${r}.`)
+    const next = skill.indexOf('\n## ', start + 1)
+    const body = skill.slice(start, next === -1 ? undefined : next)
+    assert.ok(body.includes('**결함**'), `${r} 결함 슬롯`)
+    assert.ok(body.includes('**처방**'), `${r} 처방 슬롯`)
+  }
+})
+
+test('writing-korean: 이론 앵커가 규칙 옆에 붙는다', () => {
+  for (const name of ['Williams', 'Gopen', 'Flower', 'Orwell', 'Sword', 'Halliday', 'Hyland']) {
+    assert.ok(skill.includes(name), `${name} 이론 앵커`)
+  }
+})
+
+test('writing-korean: references 읽기 트리거의 링크가 실재한다', () => {
+  const links = [...skill.matchAll(/\]\((references\/[^)]+|score-prompt\.md)\)/g)].map(m => m[1])
+  assert.ok(links.length > 0, '참조 링크 존재')
+  for (const rel of new Set(links)) {
+    const p = new URL(`../skills/writing-korean/${rel}`, import.meta.url)
+    assert.ok(existsSync(p), `${rel} 실재`)
+  }
 })

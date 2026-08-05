@@ -1,12 +1,63 @@
 ---
 name: writing-korean
-description: Use when writing Korean text of any kind (responses, documents, README, commit messages, comments). Provides verified Korean writing rules that prevent 번역투, AI슬롭, 이중 피동 from the first draft. 목적·독자가 불명확한 새 글을 처음부터 기획할 때는 planning-korean-writing으로 먼저 브리프하고 넘겨받는다. 트리거 - 한국어로 답변·문서·커밋 메시지 작성, 한국어 글쓰기 지침, 한국어답게 써줘.
+description: Use when writing Korean text of any kind (responses, documents, README, commit messages, comments). Korean writing rules R1~R7 with theory grounding, plus a binary scoring lens for judging finished text. 트리거 - 한국어로 답변·문서·커밋 메시지 작성, 한국어 글쓰기 지침, 한국어답게 써줘, 한국어 글 채점.
 ---
 
 # writing-korean (한국어 글쓰기 지침)
 
 한국어 텍스트를 쓰기 전에 적용하는 규칙이다. 이 파일이 이 플러그인 규칙의 단일 출처(SoT)다.
 `fixing-korean-text` 스킬(교정 절차)과 훅(S1 결정론 검사, `lib/prose-checks.js`)이 이 규칙을 참조·강제한다.
+
+## 입력·주체·출력
+
+**입력**은 지금 쓰려는 한국어 텍스트와 그 레지스터(서술형 글·레퍼런스 문서·커밋 메시지 등)다.
+호출자가 레지스터를 지정하지 않았으면 대상의 형식으로 판정하고, 그래도 정해지지 않으면
+서술형 글로 다룬다. R6과 R7이 레지스터에 따라 갈리므로 이 판정이 먼저다.
+
+**주체**는 그 텍스트를 쓰는 에이전트다. 아래 규칙은 전부 쓰는 시점에 적용한다.
+채점 렌즈는 저자가 자기 글에 직접 돌리지 않는다. 격리된 서브에이전트가 돌려야 판정이 성립한다.
+
+**출력**은 규칙을 적용해 쓴 텍스트다. 이 스킬은 텍스트를 검사로 넘기지 않는다.
+파일로 저장하면 PostToolUse 훅이 S1을 자동 검사하고, 그 밖의 검사 시점은 호출한 쪽이 정한다.
+
+**경로 기준**은 이 스킬 디렉터리다. 아래에서 파일명만 적은 참조는
+`${CLAUDE_PLUGIN_ROOT}/skills/writing-korean/` 기준이고, `${CLAUDE_PLUGIN_ROOT}`는
+이 플러그인이 설치된 디렉터리이지 실행 시점 작업 디렉터리가 아니다.
+
+## 핵심 수리 규칙
+
+규칙 목록을 외우기 전에 이 한 줄이 먼저다.
+
+> **행위자를 주어 자리에 놓고, 행위를 동사로 되돌린다.**
+
+아래 R2의 과잉 명사화·자동 피동·이중 조사와 R4의 형식명사 의존이 이 한 수로 함께 풀린다.
+문장 안에서 누가 무엇을 하는지 찾아 그것을 주어와 동사로 세우면 나머지는 따라온다.
+
+자리 규칙이 하나 더 붙는다. 문장 앞에는 독자가 이미 아는 것을, 끝에는 새 정보를 놓는다.
+끝자리는 강조 자리라 라벨이나 상투구로 채우면 낭비다.
+
+```
+원문:  이 결정이 딛고 선 전제들이다.
+       행위자 없음. 행위(전제한다)가 명사로 굳음. 강조 자리에 라벨이 옴
+
+수리:  이 결정은 다음을 전제한다.
+       주어=결정, 동사=전제한다, 강조 자리는 뒤에 올 내용에 넘김
+```
+
+근거는 Joseph Williams의 *Style: Toward Clarity and Grace*(1981)와 George Gopen·Judith Swan의
+"The Science of Scientific Writing"(*American Scientist*, 1990)이다. 상세는
+[references/theory-repair.md](references/theory-repair.md).
+
+## 왜 쓰는 시점에 걸러야 하는가
+
+초고는 글쓴이가 생각을 정리한 순서를 담고 독자가 필요한 순서를 담지 않는다.
+"이제 전제를 나열하겠다"는 글쓴이의 사고 단계이지 독자의 필요가 아니고,
+그 흔적이 문장으로 굳어 남은 것이 예고 문장이다. Linda Flower가 이것을
+writer-based prose로 명명했다(*College English*, 1979).
+
+에이전트에게 이 실패가 특히 잘 붙는 이유가 있다. 위 패턴들은 어겨서 이득을 보는 규칙이 아니라
+기본값이다. 압박이 없어도 나오고, 스스로 위반했다는 신호를 받지 못한다.
+그래서 이 문서는 금지 목록만으로 서지 않고 각 규칙에 **결함**과 **처방**을 짝으로 담는다.
 
 ## R1. 절대 금지 (S1, 훅이 결정론적으로 검사)
 
@@ -19,7 +70,14 @@ description: Use when writing Korean text of any kind (responses, documents, REA
 | 본문 속 세미콜론(코드는 무관) | 마침표로 문장을 나눈다 |
 | 이중 피동: `되어진다`, `보여지다`, `잊혀지다`, `쓰여지다` 등 | 된다, 보인다, 잊힌다, 쓰인다 |
 
+이 넷만 결정론이다. 오탐이 0에 수렴해 게이트로 쓸 수 있다.
+아래 R2~R7은 판단이 필요해 훅으로 강제하지 않는다.
+
 ## R2. 번역투 (영어·일본어 간섭)
+
+**결함**: 영어나 일본어의 문장 구조가 한국어 문장에 그대로 남는다. 뜻은 통하는데 한국어답지 않다.
+
+**처방**
 
 - "~에 의해 / ~를 통해 / ~에 대해" 남용을 조사·동사로 푼다. "서버에 의해 처리된다"가 아니라 "서버가 처리한다".
 - 과잉 명사화를 동사로 되돌린다. "~에 대한 처리를 수행한다"가 아니라 "~를 처리한다". 한자어 명사화 접미사("-성/-적/-화")와 영어 명사화("-tion/-ment"류) 직역이 쌓이면 같은 방식으로 해체한다(김정우 2007).
@@ -39,7 +97,16 @@ description: Use when writing Korean text of any kind (responses, documents, REA
 | 대명사 직역 "그/그녀/그것/그들" 반복 | 생략하거나 명사구·호칭을 다시 쓴다. 한국어는 대명사 없이 이어진다(김도훈 2009) |
 | 명사 나열 조사 생략 "AI 기술 발전 속도 가속화" | 조사를 복원해 문장으로 편다 |
 
+**근거**: 과정을 사물로 굳히는 현상의 통용 명칭은 Halliday의 문법적 은유(ideational grammatical
+metaphor)다. 한국어 번역투 수리 목록의 정본은 이오덕 『우리글 바로쓰기』다. 상세는
+[references/theory-korean.md](references/theory-korean.md)와
+[references/theory-diagnosis.md](references/theory-diagnosis.md).
+
 ## R3. 문장 구조
+
+**결함**: 절이 겹겹이 내포돼 한 번 읽어 잡히지 않는다. 반대 극단으로 단문만 늘어놓아도 기계 같다.
+
+**처방**
 
 - 한 문장에 절을 겹겹이 내포하지 마라. 끊어라. 긴 관형절 삽입과 핵어-의존어가 멀어지는 구조를 피한다.
 - 단, "짧을수록 좋다"는 단조 규칙이 아니다. 문장 길이와 난도의 단순 상관은 실증에서 반박됐다(2차 리포트). 기준은 길이가 아니라 내포 깊이와 삽입이다.
@@ -47,6 +114,10 @@ description: Use when writing Korean text of any kind (responses, documents, REA
 - 쉼표로 긴 절을 사슬처럼 잇지 마라. LLM 한국어는 쉼표 사이 분절이 인간의 2배 가까이 길다(에세이 기준 형태소 4.35 vs 8.56, KatFishNet). 길어지면 마침표로 끊는다.
 
 ## R4. AI슬롭 회피
+
+**결함**: 문장이 문법적으로 멀쩡한데 내용이 없다. 상투구가 자리를 채우고 리듬이 균일하다.
+
+**처방**
 
 - 상투구·기계적 전환어("결론적으로", "~라고 할 수 있다")를 반복하지 마라. 일부 슬롭 패턴은 인간 텍스트 대비 1,000배 이상 과대대표된다(Paech et al. 2025).
 - rule of three 강박(열거를 항상 3개로)과 "단순히 X가 아니라 Y" 대구를 쓰지 마라.
@@ -72,15 +143,25 @@ description: Use when writing Korean text of any kind (responses, documents, REA
 | 메타 진입 | "이는 ~을 의미한다", "이 점에서", "이 말은" | 앞 문장에 붙이거나 본론으로 직진 |
 | 균형 상투구 | "양쪽 모두 일리가 있다", "신중한 접근이 필요하다" | 한쪽을 단언하거나 조건을 명시한다 |
 
+**근거**: 뜻을 새로 보태지 않으면서 문장을 격상시키는 관용 비유를 George Orwell이
+dying metaphor로, 행위자를 지우는 추상 명사를 Helen Sword가 zombie nouns로 명명했다. 상세는
+[references/theory-diagnosis.md](references/theory-diagnosis.md).
+
 ## R5. 일관성·정직
+
+**결함**: 어미 등급이 문서 안에서 흔들리거나, 근거 없는 사실·수치가 들어간다.
+
+**처방**
 
 - 존댓말 어미는 한 문서에서 한 등급으로 유지한다.
 - 사실·수치·고유명사·코드·인용 표기를 날조하지 마라. 근거가 없으면 쓰지 않는다.
+- 확인하지 않은 것을 확인한 것처럼 적지 마라. 확인 범위가 좁으면 그 범위를 함께 적는다.
 
 ## R6. 글 구성·전개 (판단 규칙, 훅 비강제)
 
-문장이 아니라 글 전체의 짜임에 관한 규칙이다. 판단이 필요하므로 훅으로 강제하지 않는다.
-글 종류(레지스터)에 따라 적용이 갈린다.
+**결함**: 문장은 멀쩡한데 글 전체가 공식대로 조립돼 있다. 글 종류(레지스터)에 따라 적용이 갈린다.
+
+**처방**
 
 - 도입은 추상 선언이 아니라 구체적 장면·경험으로 연다. 일반론은 그 뒤에 놓는다.
 - 소제목은 글 종류에 맞춘다. 설득·경험 글은 독자가 품을 질문으로, 레퍼런스·튜토리얼·API 문서는 명사구로 단다.
@@ -93,11 +174,18 @@ description: Use when writing Korean text of any kind (responses, documents, REA
 - 문단 하나에 화제 하나를 담는다. 주제문은 앞쪽에 두는 편이 독자의 처리 부하를 줄인다(McCarthy et al. 2008). 단 실제 출판 문단의 30~55%에만 주제문이 있으므로 권장이지 강제가 아니다. 독자 배경지식이 적은 글일수록 효과가 크다.
 - 긴 문서는 헤딩·도입 개요·말미 요약으로 화제 구조를 신호한다. 화제 기억과 회상 조직화가 실증됐다(Lorch, Lorch & Inman 1993). 짧은 글에는 과잉이다.
 
+**근거**: 내용을 나르지 않고 글의 진행만 알리는 표현을 Ken Hyland가 metadiscourse로 분류했고,
+그중 순서를 잡고 예고하는 것이 frame marker다. 신호 장치가 항상 이득은 아니다. 배경지식이 많은
+독자에게는 응집 장치를 걷어낸 글이 오히려 낫다(McNamara et al. 1996). 상세는
+[references/theory-diagnosis.md](references/theory-diagnosis.md).
+
 ## R7. 서식·강조 절제 (판단 규칙, 훅 비강제)
 
-서술형 글 기준이다. 레퍼런스·튜토리얼 문서의 목록·표는 정당하다.
+**결함**: 강조 장치가 너무 많아 시각 소음이 된다. 서술형 글 기준이고, 레퍼런스·튜토리얼 문서의 목록·표는 정당하다.
 
-- 본문 볼드를 문장마다 박지 마라. 시각 소음이다.
+**처방**
+
+- 본문 볼드를 문장마다 박지 마라.
 - 개념어 따옴표 강조는 첫 등장 1회만. 이후는 평문으로 쓴다.
 - 영어 병기도 첫 등장 1회만. 업계 표준 용어(API, SDK 등)는 원어 유지가 맞다.
 - 괄호 부연("(이는 ~을 의미한다)")을 반복하지 마라. 본문에 녹이거나 지운다.
@@ -108,11 +196,39 @@ description: Use when writing Korean text of any kind (responses, documents, REA
 
 R2~R7의 good과 나쁜 예 대조는 [references/examples.md](references/examples.md) 참조.
 
-## 근거
+## 채점
 
-규칙은 3표 적대 검증을 통과한 딥리서치 결과와 1차 확인된 수치에만 기반한다.
+이미 쓰인 한국어 텍스트가 이 규칙을 지켰는지 판정하려면 [score-prompt.md](score-prompt.md)를
+격리된 서브에이전트에 주입한다. 저자가 자기 글에 직접 돌리는 것은 판정이 아니다.
 
-- [작문 딥리서치 리포트](../../docs/작문-딥리서치-리포트.md): 25개 주장 확정(Pinker, 이태준, Gibson, 슬롭 정량화, 번역투)
-- [2차 보강 리포트](../../docs/작문-딥리서치-리포트-2차-보강.md): 24개 확정(Strunk & White 1차 인용, 한국어 관계절 실증, 이중 피동 빈도)
+집계 단위는 규칙별 **이진 위반 유무**다. 건수나 인용 스팬을 판정자 간 비교 기준으로 쓰지 않는다.
+독립 판정자 둘에게 같은 샘플을 채점시켰을 때 R2~R7의 이진 판정은 전부 일치했고 건수와 스팬만
+어긋났다. 근거와 관측 조건은 [references/theory-repair.md](references/theory-repair.md)의
+「채점 단위」 절에 있다.
+
+교정과 채점은 다른 일이다. 채점은 위반 여부만 반환하고 글을 고치지 않는다.
+고치는 절차는 `fixing-korean-text` 스킬이 맡는다.
+
+## references 읽기 트리거
+
+근거 원문과 확인 범위를 `references/`에 두었다. 평소에는 읽지 않는다. 아래 상황에 해당 파일만 연다.
+
+| 언제 여나 | 파일 | 담긴 것 |
+|---|---|---|
+| 어떤 규칙이 왜 결함인지 근거를 묻거나, 규칙 자체에 이의가 제기됨 | [theory-diagnosis.md](references/theory-diagnosis.md) | Orwell, Sword, Halliday, Hyland, Biber. 진단 쪽 이론과 통합 이론이 없다는 사실 |
+| 고치는 방법의 근거를 묻거나, 핵심 수리 규칙·채점 단위를 바꾸자는 제안 | [theory-repair.md](references/theory-repair.md) | Williams, Gopen·Swan, Flower. 수리 규칙과 채점 단위의 근거 |
+| 한국어 고유 규칙(번역투·쉼표·이중 피동)의 출처를 묻거나 수치를 검증하려 함 | [theory-korean.md](references/theory-korean.md) | 이오덕, 국립국어원, KatFishNet. 한국어 쪽 근거와 수치 |
+| 규칙을 적용한 실물 대조가 필요함 | [examples.md](references/examples.md) | 규칙별 나쁜 예와 교정 |
+
+`references/`의 파일은 모두 「확인 범위」 절에 무엇을 원문으로 확인했고 무엇을 대조하지 않았는지
+적었다. 인용을 다른 문서로 옮길 때 그 표기를 함께 옮긴다.
+
+## 딥리서치 근거
+
+위 이론 앵커와 별개로, 규칙의 채택 여부는 3표 적대 검증을 통과한 딥리서치 결과와
+1차 확인된 수치에만 기반한다.
+
+- [작문 딥리서치 리포트](../../docs/작문-딥리서치-리포트.md): Pinker, 이태준, Gibson, 슬롭 정량화, 번역투
+- [2차 보강 리포트](../../docs/작문-딥리서치-리포트-2차-보강.md): Strunk & White 1차 인용, 한국어 관계절 실증, 이중 피동 빈도
 - [im-not-ai 갭 심사](../../docs/im-not-ai-갭-심사.md): im-not-ai(Humanize KR) taxonomy 선별 수입 기록. KatFishNet(ACL 2025) 수치 1차 확인 포함
-- [3차 리포트: 적극 원칙](../../docs/작문-딥리서치-리포트-3차-적극원칙.md): 33개 확정(응집성×배경지식, 주제문·신호 장치, 재귀 퇴고, Zinsser 원문 7건, 한국어 평가 루브릭). 실증은 영어 연구라 과확장 caveat 참조
+- [3차 리포트: 적극 원칙](../../docs/작문-딥리서치-리포트-3차-적극원칙.md): 응집성×배경지식, 주제문·신호 장치, 재귀 퇴고, Zinsser 원문, 한국어 평가 루브릭. 실증은 영어 연구라 과확장 caveat 참조

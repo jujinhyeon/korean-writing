@@ -11,9 +11,31 @@
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-08-05
+
 ### Added
+- 채점 렌즈 `skills/writing-korean/score-prompt.md`. 이미 쓰인 한국어 텍스트가 R1~R7을
+  지켰는지 격리 서브에이전트가 판정한다. 집계 단위는 규칙별 이진 위반 유무다. 독립 판정자
+  둘의 이진 판정은 전부 일치했고 건수와 인용 스팬만 어긋나, 건수를 비교 기준에서 뺐다.
+  교정 리뷰어 3종과 역할이 다르다. 이쪽은 판정만 하고 글을 고치지 않는다.
+- 이론 근거 문서 3종(`references/theory-diagnosis.md`, `theory-repair.md`,
+  `theory-korean.md`). 규칙마다 어느 이론에서 왔는지 대고, 파일마다 「확인 범위」 절에
+  무엇을 원문 대조했고 무엇을 안 했는지 밝힌다.
+- `writing-korean`에 실행 계약 절(입력·주체·출력·경로 기준)과 「핵심 수리 규칙」.
+  "행위자를 주어 자리에 놓고, 행위를 동사로 되돌린다" 한 줄이 R2의 과잉 명사화·자동 피동·
+  이중 조사와 R4의 형식명사 의존을 함께 덮는다.
+- `CONTRIBUTING.md`. 개발 환경, 선택 검증기 `skills-ref` 설치법, 규칙 수정 시 동기화 지점.
+- 선택 테스트 `test/skills-ref.test.js`. agentskills.io 공식 검증기가 설치돼 있으면 돌고
+  없으면 건너뛴다.
 - README에 `업데이트` 섹션. `marketplace update` + `/reload-plugins` 흐름과, add는
   repo 이름·update는 마켓플레이스 이름으로 부르는 인자 차이를 안내한다.
+
+### Changed
+- R2~R7을 금지 목록 단독에서 **결함**과 **처방** 쌍으로 재구성했다. 무엇이 나쁜지만 적으면
+  에이전트가 회피만 배우고 판단을 기르지 못한다.
+- `planning-korean-writing`의 description에서 다른 스킬로의 인계 절차를 뺐다. description이
+  워크플로를 요약하면 에이전트가 본문 대신 그것을 따른다. 인계 절차는 본문에 남아 있다.
+- `writing-korean`의 description에 채점 트리거를 더했다.
 
 ## [1.6.0] - 2026-07-10
 
