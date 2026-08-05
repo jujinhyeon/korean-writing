@@ -49,7 +49,7 @@ groundwork `writing-for-junior`의 「제작 사정 누출」 축과 같은 출�
 - Nancy Sommers, "Revision Strategies of Student Writers and Experienced Adult Writers"
   (*CCC*, 1980). 초보는 단어를 바꾸고 숙련자는 구조를 바꾼다.
 
-`fixing-korean-text`가 교정을 한 번의 마지막 수리가 아니라 재귀 과정으로 규정하는 근거다.
+교정을 한 번의 마지막 수리가 아니라 재귀 과정으로 보는 근거다.
 `planning-korean-writing`이 쓰기 전에 목표를 고정하는 근거도 Flower와 Hayes다.
 
 ## 응집성은 항상 이득이 아니다

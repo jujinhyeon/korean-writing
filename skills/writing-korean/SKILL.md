@@ -6,7 +6,7 @@ description: Use when writing Korean text of any kind (responses, documents, REA
 # writing-korean (한국어 글쓰기 지침)
 
 한국어 텍스트를 쓰기 전에 적용하는 규칙이다. 이 파일이 이 플러그인 규칙의 단일 출처(SoT)다.
-`fixing-korean-text` 스킬(교정 절차)과 훅(S1 결정론 검사, `lib/prose-checks.js`)이 이 규칙을 참조·강제한다.
+훅(S1 결정론 검사, `lib/prose-checks.js`)이 이 규칙을 참조·강제한다.
 
 ## 입력·주체·출력
 

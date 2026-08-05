@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 // skills-ref는 agentskills.io 공식 레퍼런스 검증기(Python)다. 선택 도구라 의존성으로 잡지
 // 않는다. 설치돼 있으면 돌리고 없으면 건너뛴다. 설치법은 CONTRIBUTING.md 참조.
-const SKILLS = ['writing-korean', 'fixing-korean-text', 'planning-korean-writing']
+const SKILLS = ['writing-korean', 'planning-korean-writing']
 
 const probe = spawnSync('skills-ref', ['--help'], { encoding: 'utf8' })
 const installed = probe.status === 0
