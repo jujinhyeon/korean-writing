@@ -1,6 +1,6 @@
 ---
 name: planning-korean-writing
-description: Use when starting a new Korean piece from scratch and the goal, audience, or core message is unclear. Runs a short 6하원칙 브리프 to fix content and direction before writing. NOT for text that already has clear content, and NOT for fixing existing text (use fixing-korean-text). 트리거 - 한국어 글 기획, 글쓰기 브리프, 무엇을 쓸지 정하기, 목적·독자 정하기.
+description: Use when starting a new Korean piece from scratch and the goal, audience, or core message is unclear. Runs a short 6하원칙 브리프 to fix content and direction before writing. NOT for text that already has clear content, and NOT for fixing existing text (use writing-korean). 트리거 - 한국어 글 기획, 글쓰기 브리프, 무엇을 쓸지 정하기, 목적·독자 정하기.
 ---
 
 # planning-korean-writing (한국어 글쓰기 계획)

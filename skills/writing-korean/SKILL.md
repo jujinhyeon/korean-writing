@@ -1,6 +1,6 @@
 ---
 name: writing-korean
-description: Use when writing Korean text of any kind (responses, documents, README, commit messages, comments). Korean writing rules R1~R7 with theory grounding. 트리거 - 한국어로 답변·문서·커밋 메시지 작성, 한국어 글쓰기 지침, 한국어답게 써줘.
+description: Use when writing or fixing Korean text of any kind (responses, documents, README, commit messages, comments). Korean writing rules R1~R7 with theory grounding. 트리거 - 한국어로 답변·문서·커밋 메시지 작성, 한국어 글쓰기 지침, 한국어답게 써줘, 한글 교정, AI 냄새 제거, 번역투 고쳐, 한글 다듬어, 문장 자연스럽게.
 ---
 
 # writing-korean (한국어 글쓰기 지침)
@@ -10,11 +10,11 @@ description: Use when writing Korean text of any kind (responses, documents, REA
 
 ## 입력·주체·출력
 
-**입력**은 지금 쓰려는 한국어 텍스트와 그 레지스터(서술형 글·레퍼런스 문서·커밋 메시지 등)다.
+**입력**은 지금 쓰려는 한국어 텍스트나 이미 있는 한국어 텍스트, 그리고 그 레지스터(서술형 글·레퍼런스 문서·커밋 메시지 등)다.
 호출자가 레지스터를 지정하지 않았으면 대상의 형식으로 판정하고, 그래도 정해지지 않으면
 서술형 글로 다룬다. R6과 R7이 레지스터에 따라 갈리므로 이 판정이 먼저다.
 
-**주체**는 그 텍스트를 쓰는 에이전트다. 아래 규칙은 전부 쓰는 시점에 적용한다.
+**주체**는 그 텍스트를 쓰는 에이전트다. 아래 규칙은 쓰는 시점과 고치는 시점에 함께 적용한다. 어느 쪽인지는 「상황별 진입」이 가른다.
 
 **출력**은 규칙을 적용해 쓴 텍스트다. 이 스킬은 텍스트를 검사로 넘기지 않는다.
 파일로 저장하면 PostToolUse 훅이 S1을 자동 검사하고, 그 밖의 검사 시점은 호출한 쪽이 정한다.
@@ -22,6 +22,16 @@ description: Use when writing Korean text of any kind (responses, documents, REA
 **경로 기준**은 이 스킬 디렉터리다. 아래에서 파일명만 적은 참조는
 `${CLAUDE_PLUGIN_ROOT}/skills/writing-korean/` 기준이고, `${CLAUDE_PLUGIN_ROOT}`는
 이 플러그인이 설치된 디렉터리이지 실행 시점 작업 디렉터리가 아니다.
+
+## 상황별 진입
+
+이 스킬이 열리는 상황은 갈린다. 판정 순서를 먼저 밟고 해당 갈래를 따른다.
+
+판정 순서는 **사용자가 딸려 온 텍스트를 고쳐 달라고 했는가**를 먼저 본다. 텍스트가 입력에 있다는 사실만으로는 부족하다. 예시로 준 글을 놓고 그 톤으로 새 글을 써 달라는 요청도 텍스트를 함께 보내기 때문이다. 고쳐 달라고 했으면 고치는 갈래다. 그렇지 않으면 독자와 목적과 핵심 메시지 중 몇 개가 요청에서 안 드러나는지 센다.
+
+- **딸려 온 텍스트를 고쳐 달라고 했을 때**: R1부터 R7까지를 판정 기준으로 쓴다. R5가 열거한 사실과 수치와 고유명사와 코드와 인용 표기는 입력에 있는 그대로 남기고 표현만 고친다. R5의 처방은 날조를 막는 것이라 이미 있는 것을 지우거나 바꾸는 것까지 막지는 않으므로, 보존 의무는 이 자리가 진다. 새 파일은 요청이 저장을 명시했을 때만 만든다. 입력으로 받은 원본 파일을 덮어쓸 때는 그 전에 확인을 받는다. 이 갈래에서는 독자와 목적과 핵심 메시지가 안 드러나도 기획 스킬로 넘기지 않는다.
+- **그렇지 않고 안 드러난 것이 하나 이하일 때**: R1부터 R7까지를 쓰는 시점에 적용한다.
+- **그렇지 않고 셋 중 둘 이상이 안 드러날 때**: `planning-korean-writing` 스킬로 넘긴다. 그 스킬이 브리프를 시작하는 조건과 같은 기준이다.
 
 ## 핵심 수리 규칙
 
