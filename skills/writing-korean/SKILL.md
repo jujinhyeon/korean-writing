@@ -1,6 +1,6 @@
 ---
 name: writing-korean
-description: Use when writing Korean text of any kind (responses, documents, README, commit messages, comments). Korean writing rules R1~R7 with theory grounding, plus a binary scoring lens for judging finished text. 트리거 - 한국어로 답변·문서·커밋 메시지 작성, 한국어 글쓰기 지침, 한국어답게 써줘, 한국어 글 채점.
+description: Use when writing Korean text of any kind (responses, documents, README, commit messages, comments). Korean writing rules R1~R7 with theory grounding. 트리거 - 한국어로 답변·문서·커밋 메시지 작성, 한국어 글쓰기 지침, 한국어답게 써줘.
 ---
 
 # writing-korean (한국어 글쓰기 지침)
@@ -15,7 +15,6 @@ description: Use when writing Korean text of any kind (responses, documents, REA
 서술형 글로 다룬다. R6과 R7이 레지스터에 따라 갈리므로 이 판정이 먼저다.
 
 **주체**는 그 텍스트를 쓰는 에이전트다. 아래 규칙은 전부 쓰는 시점에 적용한다.
-채점 렌즈는 저자가 자기 글에 직접 돌리지 않는다. 격리된 서브에이전트가 돌려야 판정이 성립한다.
 
 **출력**은 규칙을 적용해 쓴 텍스트다. 이 스킬은 텍스트를 검사로 넘기지 않는다.
 파일로 저장하면 PostToolUse 훅이 S1을 자동 검사하고, 그 밖의 검사 시점은 호출한 쪽이 정한다.
@@ -197,19 +196,6 @@ dying metaphor로, 행위자를 지우는 추상 명사를 Helen Sword가 zombie
 
 R2~R7의 good과 나쁜 예 대조는 [references/examples.md](references/examples.md) 참조.
 
-## 채점
-
-이미 쓰인 한국어 텍스트가 이 규칙을 지켰는지 판정하려면 [score-prompt.md](score-prompt.md)를
-격리된 서브에이전트에 주입한다. 저자가 자기 글에 직접 돌리는 것은 판정이 아니다.
-
-집계 단위는 규칙별 **이진 위반 유무**다. 건수나 인용 스팬을 판정자 간 비교 기준으로 쓰지 않는다.
-독립 판정자 둘에게 같은 샘플을 채점시켰을 때 R2~R7의 이진 판정은 전부 일치했고 건수와 스팬만
-어긋났다. 근거와 관측 조건은 [references/theory-repair.md](references/theory-repair.md)의
-「채점 단위」 절에 있다.
-
-교정과 채점은 다른 일이다. 채점은 위반 여부만 반환하고 글을 고치지 않는다.
-고치는 절차는 `fixing-korean-text` 스킬이 맡는다.
-
 ## references 읽기 트리거
 
 근거 원문과 확인 범위를 `references/`에 두었다. 평소에는 읽지 않는다. 아래 상황에 해당 파일만 연다.
@@ -217,7 +203,7 @@ R2~R7의 good과 나쁜 예 대조는 [references/examples.md](references/exampl
 | 언제 여나 | 파일 | 담긴 것 |
 |---|---|---|
 | 어떤 규칙이 왜 결함인지 근거를 묻거나, 규칙 자체에 이의가 제기됨 | [theory-diagnosis.md](references/theory-diagnosis.md) | Orwell, Sword, Halliday, Hyland, Biber. 진단 쪽 이론과 통합 이론이 없다는 사실 |
-| 고치는 방법의 근거를 묻거나, 핵심 수리 규칙·채점 단위를 바꾸자는 제안 | [theory-repair.md](references/theory-repair.md) | Williams, Gopen·Swan, Flower. 수리 규칙과 채점 단위의 근거 |
+| 고치는 방법의 근거를 묻거나, 핵심 수리 규칙을 바꾸자는 제안 | [theory-repair.md](references/theory-repair.md) | Williams, Gopen·Swan, Flower. 수리 규칙의 근거 |
 | 한국어 고유 규칙(번역투·쉼표·이중 피동)의 출처를 묻거나 수치를 검증하려 함 | [theory-korean.md](references/theory-korean.md) | 이오덕, 국립국어원, KatFishNet. 한국어 쪽 근거와 수치 |
 | 규칙을 적용한 실물 대조가 필요함 | [examples.md](references/examples.md) | 규칙별 나쁜 예와 교정 |
 

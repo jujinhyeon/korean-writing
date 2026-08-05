@@ -88,7 +88,7 @@ test('writing-korean: 이론 앵커가 규칙 옆에 붙는다', () => {
 })
 
 test('writing-korean: references 읽기 트리거의 링크가 실재한다', () => {
-  const links = [...skill.matchAll(/\]\((references\/[^)]+|score-prompt\.md)\)/g)].map(m => m[1])
+  const links = [...skill.matchAll(/\]\((references\/[^)]+)\)/g)].map(m => m[1])
   assert.ok(links.length > 0, '참조 링크 존재')
   for (const rel of new Set(links)) {
     const p = new URL(`../skills/writing-korean/${rel}`, import.meta.url)
