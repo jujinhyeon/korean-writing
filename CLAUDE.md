@@ -9,10 +9,8 @@
   코드 내부 식별자(`lib/prose-*.js`)는 churn 방지를 위해 유지.
 
 ## 규칙 SoT
-- 규칙 본문은 `skills/writing-korean/SKILL.md` 한 곳. 교정 스킬·README는 참조만 한다.
+- 규칙 본문은 `skills/writing-korean/SKILL.md` 한 곳. README는 참조만 한다.
 - S1은 markdown 규칙(R1 표) ↔ `lib/prose-checks.js` 정규식 2곳 동기화. 한쪽 수정 시 양쪽.
-  S2 마커도 규칙 본문(R2·R4) ↔ `S2_MARKERS`가 대응한다. 마커 추가·삭제 시 양쪽과
-  `docs/im-not-ai-갭-심사.md` 판정 근거를 함께 갱신.
 - `skills/writing-korean/SKILL.md` 본문에 S1 위반 리터럴(em dash 문자 등)을 넣지 마라.
   테스트가 검사하고, 훅이 자기 파일에서 오탐한다. em dash는 "U+2014"로 표기.
 - repo의 한국어 문서(README·CHANGELOG 신규 항목 등)도 S1을 자기 준수한다. 역사적
@@ -26,8 +24,8 @@
   exit 2도 비차단이라(공식 docs) 세션을 못 막는다. inject-rules는 상수를 print할 뿐이다.
 - 검사는 S1만. 판단이 필요한 규칙(번역투·만연체)은 훅으로 강제하지 않는다(오탐 노이즈).
 - SessionStart 주입: R1 목록은 `S1_PATTERNS`에서 파생한다. 비-S1 최상위 신호(연결어미
-  쉼표·에의해류·할 수 있다·결산 상투구)는 큐레이션한 하드코딩이라 규칙 본문 R2·R4와
-  `S2_MARKERS`에 대응한다. 고칠 땐 그쪽도 함께 본다. 주입은 게이트가 아니라 오탐 비용이
+  쉼표·에의해류·할 수 있다·결산 상투구)는 큐레이션한 하드코딩이라 규칙 본문 R2·R4에
+  대응한다. 고칠 땐 그쪽도 함께 본다. 주입은 게이트가 아니라 오탐 비용이
   없어 S1을 넘어 방어한다. 반면 파일 훅(PostToolUse)은 게이트라 S1만 검사한다.
 - opt-out: 파일에 `korean-writing:ignore` 마커. 한글 없는 파일·코드 파일은 자동 통과.
 

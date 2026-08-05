@@ -4,7 +4,7 @@ korean-writing is released under the MIT License. See [LICENSE](./LICENSE).
 
 ## Third-party attributions
 
-The S1/S2 severity taxonomy (including its definition wording), the initial
+The S1 severity taxonomy (including its definition wording), the initial
 selection of deterministic check patterns in `lib/prose-checks.js` and the R1
 rule table, and parts of the pattern selection imported in v1.3.0 (signature
 phrases, formal-noun overuse, conjunction overuse, hedging lexicon, and
@@ -16,7 +16,7 @@ warranty-disclaimer notice in [LICENSE](./LICENSE) applies equally to those
 portions.
 
 The remaining rule set in `skills/writing-korean/SKILL.md`, the plugin
-architecture (skills, hooks, correction procedure), and the project direction
+architecture (skills, hooks), and the project direction
 as a writing-guideline plugin were developed independently for this project,
 grounded in its own adversarially verified research reports (see `docs/`),
 which draw on Korean translation-studies scholarship and KatFishNet

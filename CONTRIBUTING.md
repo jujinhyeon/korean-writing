@@ -43,10 +43,10 @@ skills-ref validate <이 저장소>/skills/writing-korean
 ## 규칙을 고칠 때
 
 규칙 본문의 단일 출처는 `skills/writing-korean/SKILL.md`다.
-교정 스킬과 README는 참조만 하고 규칙을 복제하지 않는다.
+README는 참조만 하고 규칙을 복제하지 않는다.
 
 S1(R1 표)을 고치면 `lib/prose-checks.js`의 정규식도 함께 고친다. 두 곳이 어긋나면
-훅과 문서가 다른 말을 한다. S2 마커도 규칙 본문(R2·R4)과 `S2_MARKERS`가 대응한다.
+훅과 문서가 다른 말을 한다.
 
 새 이론 근거를 붙일 때는 `skills/writing-korean/references/`의 「확인 범위」 절에
 무엇을 원문으로 확인했고 무엇을 대조하지 않았는지 함께 적는다.

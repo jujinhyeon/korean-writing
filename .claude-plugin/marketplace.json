@@ -6,7 +6,7 @@
     {
       "name": "korean-writing",
       "source": "./",
-      "description": "한국어 글쓰기 지침(writing-korean)·교정(fixing-korean-text) 스킬 + S1 결정론 훅"
+      "description": "한국어 글쓰기 지침 스킬(writing-korean). 새로 쓸 때와 이미 있는 글을 고칠 때 모두 받는다 + S1 결정론 훅"
     }
   ]
 }
