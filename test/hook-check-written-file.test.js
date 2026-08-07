@@ -15,7 +15,7 @@ function run(filePath) {
   })
 }
 
-test('한글 .md에 S1 위반(em dash)이 있으면 exit 2 + stderr 피드백', () => {
+test('한글 .md에 결정론 규칙 위반(em dash)이 있으면 exit 2 + stderr 피드백', () => {
   const f = join(dir, 'bad.md')
   writeFileSync(f, '한국어 문장이다 — 이렇게 끼어든다.')
   const r = run(f)

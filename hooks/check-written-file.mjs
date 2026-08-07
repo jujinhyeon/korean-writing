@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// PostToolUse(Write|Edit) 훅: 한글 포함 텍스트 문서(.md/.markdown/.txt)의 S1 결정론 검사.
+// PostToolUse(Write|Edit) 훅: 한글 포함 텍스트 문서(.md/.markdown/.txt)의 결정론 규칙 검사.
 // 위반 시 exit 2 + stderr 피드백(에이전트가 즉시 수정). 그 외 전부 fail-open(exit 0).
 import { readFileSync } from 'node:fs'
 import { detectS1, stripCode } from '../lib/prose-checks.js'
@@ -32,8 +32,8 @@ if (violations.length === 0) process.exit(0)
 
 const lines = violations.map(v => `- ${v.name}: ${v.count}건 (예: "${v.matches[0].text}")`)
 process.stderr.write(
-  `[korean-writing] ${filePath} S1 위반:\n${lines.join('\n')}\n` +
-  `writing-korean 스킬의 R1 규칙에 따라 위 패턴을 제거하라. ` +
+  `[korean-writing] ${filePath} 결정론 규칙 위반:\n${lines.join('\n')}\n` +
+  `writing-korean 스킬의 Rule 1 규칙에 따라 위 패턴을 제거하라. ` +
   `의도된 예외 문서면 파일에 "${IGNORE_MARKER}" 마커를 넣는다.\n`,
 )
 process.exit(2)

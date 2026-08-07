@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 const skill = readFileSync(new URL('../skills/writing-korean/SKILL.md', import.meta.url), 'utf8')
 
 function entryBody() {
-  const start = skill.indexOf('## 상황별 진입')
+  const start = skill.indexOf('## 상황별 갈래')
   const next = skill.indexOf('\n## ', start + 1)
   return skill.slice(start, next === -1 ? undefined : next)
 }
@@ -17,12 +17,12 @@ test('writing-korean: description이 교정 요청을 한국어와 영어 양쪽
   assert.ok(skill.includes('Use when writing or fixing Korean text'), '영문 서술이 교정을 덮는다')
 })
 
-test('writing-korean: 상황별 진입 절이 판정 순서를 먼저 적는다', () => {
-  assert.ok((skill.match(/##\s*상황별 진입/g) || []).length === 1, '상황별 진입 절 하나')
+test('writing-korean: 상황별 갈래 절이 판단 순서를 먼저 적는다', () => {
+  assert.ok((skill.match(/##\s*상황별 갈래/g) || []).length === 1, '상황별 갈래 절 하나')
   const body = entryBody()
-  assert.ok(body.includes('고쳐 달라고 했는가'), '판정 기준이 의도 기준')
+  assert.ok(body.includes('고쳐 달라고 했는가'), '판단 기준이 의도 기준')
   assert.ok(body.includes('planning-korean-writing'), '기획 스킬 인계 갈래')
-  assert.ok(body.indexOf('판정 순서') < body.indexOf('- **딸려 온 텍스트'), '순서가 갈래보다 앞')
+  assert.ok(body.indexOf('판단 순서') < body.indexOf('- **딸려 온 텍스트'), '순서가 갈래보다 앞')
 })
 
 test('writing-korean: 쓰는 갈래와 기획 인계 갈래가 같은 기준으로 갈린다', () => {

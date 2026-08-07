@@ -8,14 +8,14 @@ const read = rel => readFileSync(new URL(`../skills/writing-korean/${rel}`, impo
 const THEORY = ['references/theory-diagnosis.md', 'references/theory-repair.md', 'references/theory-korean.md']
 const ALL = [...THEORY, 'references/examples.md']
 
-test('참조 문서: 전부 S1 자기 준수', () => {
+test('참조 문서: 전부 결정론 규칙 자기 준수', () => {
   for (const rel of ALL) {
     const s1 = detectS1(stripCode(read(rel)))
-    assert.equal(s1.length, 0, `${rel} S1 위반: ${JSON.stringify(s1.map(x => x.id))}`)
+    assert.equal(s1.length, 0, `${rel} 결정론 규칙 위반: ${JSON.stringify(s1.map(x => x.id))}`)
   }
 })
 
-test('이론 문서: 확인 범위를 명시한다 (날조 금지, R5)', () => {
+test('이론 문서: 확인 범위를 명시한다 (날조 금지, Rule 5)', () => {
   for (const rel of THEORY) {
     const md = read(rel)
     assert.ok(/##\s*확인 범위/.test(md), `${rel} 확인 범위 절`)
@@ -28,7 +28,7 @@ test('이론 문서: 규칙 SoT를 참조하되 규칙 본문을 복제하지 �
   for (const rel of THEORY) {
     const md = read(rel)
     assert.ok(md.includes('SKILL.md'), `${rel} SoT 참조`)
-    assert.ok(!md.includes('| em dash'), `${rel} R1 규칙 표 비복제`)
+    assert.ok(!md.includes('| em dash'), `${rel} Rule 1 규칙 표 비복제`)
   }
 })
 
@@ -40,7 +40,7 @@ test('theory-diagnosis: 통합 이론이 없다는 사실을 먼저 밝힌다', 
   }
 })
 
-test('theory-repair: 수리 규칙의 이론 앵커를 단다', () => {
+test('theory-repair: 교정 규칙의 이론 앵커를 단다', () => {
   const md = read('references/theory-repair.md')
   for (const n of ['Williams', 'Gopen', 'Flower']) {
     assert.ok(md.includes(n), `${n} 수록`)

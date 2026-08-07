@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 test('plugin.json is valid JSON and names the plugin', () => {
   const p = JSON.parse(readFileSync(new URL('../.claude-plugin/plugin.json', import.meta.url), 'utf8'))
   assert.equal(p.name, 'korean-writing')
-  assert.equal(p.version, '2.0.0')
+  assert.equal(p.version, '2.1.0')
   assert.ok(p.description, 'description present')
   // hooks/hooks.json은 기본 위치라 자동 발견된다. plugin.json에 또 선언하면
   // 같은 파일을 두 번 로드해 "Duplicate hooks file" 로드 에러가 난다 → 선언 금지.
@@ -38,4 +38,12 @@ test('hooks.json wires PostToolUse(Write|Edit) checker and SessionStart injector
   assert.ok(JSON.stringify(start).includes('${CLAUDE_PLUGIN_ROOT}/hooks/inject-rules.mjs'))
   assert.ok(!('Stop' in h.hooks), '응답 사후 차단 Stop 훅 없음 (사전 주입으로 대체)')
   assert.ok(!JSON.stringify(h).includes('install-workflow'), '워크플로우 설치 훅 잔재 없음')
+})
+
+test('hooks.json wires SubagentStart injector (matcher 없이 전 서브에이전트)', () => {
+  const h = JSON.parse(readFileSync(new URL('../hooks/hooks.json', import.meta.url), 'utf8'))
+  const sub = h.hooks.SubagentStart
+  assert.ok(Array.isArray(sub), 'SubagentStart event')
+  assert.ok(JSON.stringify(sub).includes('${CLAUDE_PLUGIN_ROOT}/hooks/inject-rules.mjs'), '같은 주입 스크립트 재사용')
+  assert.ok(!sub.some(g => 'matcher' in g), 'matcher 없음 (모든 agent_type에 걸린다)')
 })

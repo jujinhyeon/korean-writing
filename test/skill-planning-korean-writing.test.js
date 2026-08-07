@@ -18,11 +18,11 @@ test('planning-korean-writing: 조건부 게이트 (핵심 3항목, 2개 이상 
   assert.ok(/2개 이상/.test(skill), '2개 이상 결손 시 질의')
 })
 
-test('planning-korean-writing: 6항목 브리프와 R6 연결', () => {
+test('planning-korean-writing: 6항목 브리프와 Rule 6 연결', () => {
   for (const w of ['누구에게', '왜', '무엇을', '어디에', '어떻게', '언제']) {
     assert.ok(skill.includes(w), `6하 항목 ${w}`)
   }
-  assert.ok(/R6/.test(skill), '매체·레지스터가 R6 구동')
+  assert.ok(/Rule 6/.test(skill), '매체·레지스터가 Rule 6 구동')
 })
 
 test('planning-korean-writing: writing-korean으로 인계', () => {
@@ -30,11 +30,11 @@ test('planning-korean-writing: writing-korean으로 인계', () => {
 })
 
 test('planning-korean-writing: v1.4.0 적극 원칙 (응집성 조건부·역피라미드·목표 선설정)', () => {
-  assert.ok(/사전지식|배경지식/.test(skill), '독자 지식수준 판정')
+  assert.ok(/사전지식|배경지식/.test(skill), '독자 지식수준 판단')
   assert.ok(skill.includes('응집성'), '응집성 조절 지시')
   assert.ok(skill.includes('역피라미드'), '정보성 글 핵심 선배치')
   assert.ok(/Flower\s*&\s*Hayes/.test(skill), '목표 네트워크 이론 기반')
-  assert.ok(skill.includes('R1~R7'), 'R7 포함 표기')
+  assert.ok(skill.includes('Rule 1~Rule 7'), 'Rule 7 포함 표기')
 })
 
 test('planning-korean-writing: 문체 SoT 비복제', () => {
@@ -46,9 +46,9 @@ test('planning-korean-writing: 파일 산출 금지 (범위 준수)', () => {
   assert.ok(/파일로\s*저장하지\s*않는다/.test(skill), '브리프 파일 저장 금지 (부정 표현) 명시')
 })
 
-test('planning-korean-writing: 본문에 S1 위반이 없다 (실 훅 detectS1로 4종 전부)', () => {
+test('planning-korean-writing: 본문에 결정론 규칙 위반이 없다 (실 훅 detectS1로 4종 전부)', () => {
   const violations = detectS1(stripCode(skill))
-  assert.equal(violations.length, 0, `S1 위반 없음, 발견: ${JSON.stringify(violations)}`)
+  assert.equal(violations.length, 0, `결정론 규칙 위반 없음, 발견: ${JSON.stringify(violations)}`)
 })
 
 test('planning-korean-writing: 용어 규칙 — "산문" 금지', () => {

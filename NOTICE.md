@@ -4,8 +4,8 @@ korean-writing is released under the MIT License. See [LICENSE](./LICENSE).
 
 ## Third-party attributions
 
-The S1 severity taxonomy (including its definition wording), the initial
-selection of deterministic check patterns in `lib/prose-checks.js` and the R1
+The 결정론 규칙 severity taxonomy (including its definition wording), the initial
+selection of deterministic check patterns in `lib/prose-checks.js` and the Rule 1
 rule table, and parts of the pattern selection imported in v1.3.0 (signature
 phrases, formal-noun overuse, conjunction overuse, hedging lexicon, and
 visual-decoration categories, individually adjudicated and rewritten as
