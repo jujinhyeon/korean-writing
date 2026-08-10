@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { detectS1, proseScore, stripCode, longSentences } from '../lib/prose-checks.js'
+import { detectS1, proseScore, stripExempt, longSentences } from '../lib/prose-checks.js'
 
 test('detectS1 flags em-dash and emoji', () => {
   const ids = detectS1('이것은 — 삽입구 🚀 입니다').map(x => x.id)
@@ -12,8 +12,15 @@ test('detectS1 flags double passive', () => {
   assert.ok(detectS1('이 값은 판단되어진다').some(x => x.id === 'double-passive'))
 })
 
-test('stripCode removes fenced and inline code', () => {
-  const s = stripCode('문장 ```\nconst a=1;\n``` 그리고 `x;` 끝')
+test('stripExempt removes blockquotes (인용 원문 보존)', () => {
+  const s = stripExempt('본문이다.\n> 인용: "cost; and — distance"\n다시 본문.')
+  assert.ok(!s.includes(';'), '인용 안 세미콜론 제외')
+  assert.ok(!s.includes('—'), '인용 안 em dash 제외')
+  assert.ok(s.includes('본문이다.') && s.includes('다시 본문.'), '인용 밖 본문은 남는다')
+})
+
+test('stripExempt removes fenced and inline code', () => {
+  const s = stripExempt('문장 ```\nconst a=1;\n``` 그리고 `x;` 끝')
   assert.ok(!s.includes('const a'))
   assert.ok(!s.includes('x;'))
 })

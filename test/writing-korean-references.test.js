@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { detectS1, stripCode } from '../lib/prose-checks.js'
+import { detectS1, stripExempt } from '../lib/prose-checks.js'
 
 const read = rel => readFileSync(new URL(`../skills/writing-korean/${rel}`, import.meta.url), 'utf8')
 
@@ -10,7 +10,7 @@ const ALL = [...THEORY, 'references/examples.md']
 
 test('참조 문서: 전부 결정론 규칙 자기 준수', () => {
   for (const rel of ALL) {
-    const s1 = detectS1(stripCode(read(rel)))
+    const s1 = detectS1(stripExempt(read(rel)))
     assert.equal(s1.length, 0, `${rel} 결정론 규칙 위반: ${JSON.stringify(s1.map(x => x.id))}`)
   }
 })

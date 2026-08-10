@@ -1,6 +1,5 @@
 # Changelog
 
-<!-- korean-writing:ignore -->
 
 이 프로젝트의 주요 변경 사항을 기록한다.
 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르고,
@@ -40,6 +39,10 @@
   Fluency가 2.0에서 Linguistic Conventions로 개명된 사실을 근거에 적었다.
 
 ### Removed
+- 파일 단위 검사 우회 `korean-writing:ignore` 마커. `text.includes`로 판정해 마커를 본문에서
+  언급하기만 해도 그 문서 전체가 검사에서 빠졌다. README·CONTRIBUTING·CLAUDE.md가 실제로
+  그 상태였다. 대신 `stripExempt`가 인용 블록(`>` 줄)을 코드처럼 제외해, 예외를 파일이 아니라
+  구간으로 좁혔다. 인용 밖 본문은 같은 파일에서도 검사받는다.
 - `planning-korean-writing` 스킬. 스킬 1개와 훅 2개만 남는다.
 - AI슬롭 규칙(슬롭 어휘군, 형식명사, 문두 접속사, hedging, rule of three, 균일한 리듬).
 - 글 구성·전개 규칙과 서식·강조 절제 규칙. 분류사 앞 숫자 표기도 여기 딸려 빠졌다.
@@ -47,6 +50,11 @@
   Sword, Hyland, Williams, Gopen, Flower가 전부 폐기된 규칙의 앵커였다.
 
 ### Fixed
+- 저장소의 한국어 문서를 전량 자기 준수로 맞췄다. 옛 마커로 검사를 피하던 8개 파일에서
+  em dash 118건, 이모지 39건, 세미콜론 4건, 이중 피동 10건을 교정했다. 영어 원문 인용과
+  이중 피동 어형 데이터는 뜻이 바뀌지 않게 백틱으로 감싸 보존했다.
+- `stripCode`를 `stripExempt`로 개명했다. 코드만 빼던 함수가 인용도 빼게 돼 이름이
+  실제 동작과 어긋났다.
 - Baker의 normalization 정의를 바로잡아 근거에 실었다. 표준 정의는 "도착어의 전형적 패턴에
   과잉 순응해 원문의 특이성을 평탄하게 만드는 경향"이고, 도착어 능력 부족으로 생기는 어색한
   분포는 Baker가 1993년 각주에서 translationese로 따로 구분했다.

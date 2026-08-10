@@ -42,16 +42,30 @@ test('코드 파일(.js)은 검사하지 않는다', () => {
   assert.equal(run(f).status, 0)
 })
 
-test('코드 블록 내부 위반은 무시한다 (stripCode)', () => {
+test('코드 블록 내부 위반은 무시한다 (stripExempt)', () => {
   const f = join(dir, 'codeblock.md')
   writeFileSync(f, '한국어 본문이다.\n\n```js\nconst a = 1; // —\n```\n')
   assert.equal(run(f).status, 0)
 })
 
-test('korean-writing:ignore 마커 파일은 통과', () => {
-  const f = join(dir, 'ignored.md')
-  writeFileSync(f, '<!-- korean-writing:ignore -->\n한국어 — 위반이 있어도 통과.')
+test('인용 블록 내부 위반은 무시한다 (원문 보존)', () => {
+  const f = join(dir, 'quote.md')
+  writeFileSync(f, '한국어 본문이다.\n\n> Gibson (1998): "the greater is the cost; (2) the distance — matters."\n')
   assert.equal(run(f).status, 0)
+})
+
+test('파일 단위 우회 수단은 없다 (옛 ignore 마커도 통하지 않는다)', () => {
+  const f = join(dir, 'ignored.md')
+  writeFileSync(f, '<!-- korean-writing:ignore -->\n한국어 — 위반이 있으면 막힌다.')
+  const r = run(f)
+  assert.equal(r.status, 2, '마커가 있어도 검사한다')
+  assert.ok(!r.stderr.includes('korean-writing:ignore'), '없어진 우회 수단을 안내하지 않는다')
+})
+
+test('인용 밖 위반은 같은 파일에서도 잡는다 (예외가 파일이 아니라 구간)', () => {
+  const f = join(dir, 'mixed.md')
+  writeFileSync(f, '> 인용 안 — 통과.\n\n한국어 본문 — 여기는 막힌다.\n')
+  assert.equal(run(f).status, 2)
 })
 
 test('fail-open: stdin이 JSON이 아니면 exit 0', () => {

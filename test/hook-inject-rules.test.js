@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { S1_PATTERNS, detectS1, stripCode } from '../lib/prose-checks.js'
+import { S1_PATTERNS, detectS1, stripExempt } from '../lib/prose-checks.js'
 
 const SCRIPT = new URL('../hooks/inject-rules.mjs', import.meta.url).pathname
 
@@ -56,7 +56,7 @@ test('폐기된 생성 결함 신호는 주입하지 않는다', () => {
 })
 
 test('주입 텍스트 자체가 결정론 규칙을 준수한다 (자기 위반 없음)', () => {
-  const violations = detectS1(stripCode(run().stdout))
+  const violations = detectS1(stripExempt(run().stdout))
   assert.equal(violations.length, 0, `주입 텍스트에 결정론 규칙 위반: ${JSON.stringify(violations)}`)
 })
 

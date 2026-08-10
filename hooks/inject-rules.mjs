@@ -13,7 +13,7 @@
 import { S1_PATTERNS } from '../lib/prose-checks.js'
 
 // 이름을 백틱으로 감싼다. 이중 피동 이름엔 예시 리터럴(되어진다 등)이 들어 있어,
-// stripCode가 인라인 코드로 제외해야 주입 텍스트가 자기 결정론 규칙을 준수한다(repo 관례).
+// stripExempt가 인라인 코드로 제외해야 주입 텍스트가 자기 결정론 규칙을 준수한다(repo 관례).
 const forbidden = S1_PATTERNS.map(p => `- \`${p.name}\``).join('\n')
 
 // 판단 규칙 쪽 주입. 결정론이 아니라 큐레이션한 소수다. 주입은 오탐을 못 내니(게이트가
