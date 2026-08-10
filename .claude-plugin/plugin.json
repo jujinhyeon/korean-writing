@@ -1,10 +1,19 @@
 {
   "name": "korean-writing",
-  "description": "에이전트가 올바른 한국어로 글을 쓰게 만드는 지침 플러그인. writing-korean(규칙 SoT)이 새로 쓸 때와 이미 있는 글을 고칠 때를 모두 받고, 결정론 규칙 검사(PostToolUse 파일 검사 + SessionStart·SubagentStart 규칙 주입)가 붙는다.",
-  "version": "2.1.0",
-  "author": { "name": "HarryJhin", "url": "https://github.com/HarryJhin" },
+  "description": "에이전트가 올바른 한국어로 글을 쓰게 만드는 지침 플러그인. writing-korean(규칙 SoT)이 출발어 간섭·은유 직역·어휘 선택을 판정 절차로 거르고, 결정론 규칙 검사(PostToolUse 파일 검사 + SessionStart·SubagentStart 규칙 주입)가 붙는다.",
+  "version": "3.0.0",
+  "author": {
+    "name": "HarryJhin",
+    "url": "https://github.com/HarryJhin"
+  },
   "homepage": "https://github.com/HarryJhin/korean-writing",
   "repository": "https://github.com/HarryJhin/korean-writing",
   "license": "MIT",
-  "keywords": ["korean", "writing", "style-guide", "translationese", "ai-slop"]
+  "keywords": [
+    "korean",
+    "writing",
+    "style-guide",
+    "translationese",
+    "collocation"
+  ]
 }

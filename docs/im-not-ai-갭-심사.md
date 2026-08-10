@@ -1,6 +1,13 @@
 <!-- korean-writing:ignore -->
 # im-not-ai taxonomy 갭 심사 (2026-07-03)
 
+> **읽는 법 (2026-08-10 추가)**: 이 문서의 Rule 번호는 v3.0.0 이전 체계(Rule 1~Rule 7)를
+> 가리킨다. v3.0.0이 규칙 축을 Rule 1~Rule 4로 재편하면서 Rule 4(AI슬롭)·Rule 6(구성)·
+> Rule 7(서식)에 수입한 항목을 폐기했다. 지금도 규칙에 남아 있는 수입분은 Rule 2 마커 표와
+> Rule 3의 쉼표 사슬 지침이고, 그 범위가 `NOTICE.md`의 귀속 고지에 반영돼 있다.
+> 이 문서 자체는 당시 심사 기록이라 원문 그대로 둔다. KatFishNet 수치의 1차 확인 기록은
+> 여전히 유효하다.
+
 > **목적**: im-not-ai(humanize-korean) taxonomy 60+ 패턴 중 korean-writing 규칙(Rule 1~Rule 6)이
 > 커버하지 않던 갭을 심사해, 검증 기준을 통과한 것만 규칙으로 수입한다.
 > **방법**: 발견 패스(전 패턴 나열 + 출처 등급) ↔ 필터 패스(수입 판정) 분리.

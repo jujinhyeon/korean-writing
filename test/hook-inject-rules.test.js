@@ -26,17 +26,32 @@ test('S1_PATTERNS 4종 이름을 모두 담는다 (SoT 파생)', () => {
   }
 })
 
-test('최상위 판단 규칙 신호도 주입한다 (연결어미 쉼표·에 의해·할 수 있다·결산 상투구)', () => {
+test('판정 절차 1~3단계를 주입한다 (목록이 아니라 절차)', () => {
   const out = run().stdout
-  for (const anchor of ['연결어미', '에 의해', '할 수 있다', '결론적으로']) {
-    assert.ok(out.includes(anchor), `판단 규칙 신호 "${anchor}" 포함`)
+  for (const anchor of ['뜻이 바뀌었나', '상황 틀이 대상과 맞나', '실제로 그 결합을 쓰나']) {
+    assert.ok(out.includes(anchor), `판정 단계 "${anchor}" 포함`)
   }
 })
 
-test('물리 동작 은유와 숫자 표기도 주입한다 (전수조사 2026-08-07 근거)', () => {
+test('프레임 어긋난 동사와 중립 동사 대체를 함께 준다', () => {
   const out = run().stdout
-  for (const anchor of ['물리 동작', '못박', '분류사']) {
-    assert.ok(out.includes(anchor), `판단 규칙 신호 "${anchor}" 포함`)
+  for (const anchor of ['못박는다', '걷어낸다', '앉힌다', '명시한다', '배치한다', '호출한다']) {
+    assert.ok(out.includes(anchor), `판정 신호 "${anchor}" 포함`)
+  }
+  assert.ok(out.includes('통과시킨다'), '정착 결합 과잉 차단 방지')
+})
+
+test('출발어 통사 간섭 신호도 주입한다 (연결어미 쉼표·행위자 주어)', () => {
+  const out = run().stdout
+  for (const anchor of ['연결어미', '에 의해', '행위자를 주어로']) {
+    assert.ok(out.includes(anchor), `간섭 신호 "${anchor}" 포함`)
+  }
+})
+
+test('폐기된 생성 결함 신호는 주입하지 않는다', () => {
+  const out = run().stdout
+  for (const gone of ['결론적으로', '분류사', '슬롭']) {
+    assert.ok(!out.includes(gone), `${gone} 폐기됨`)
   }
 })
 

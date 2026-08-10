@@ -21,15 +21,14 @@ test('writing-korean: 상황별 갈래 절이 판단 순서를 먼저 적는다'
   assert.ok((skill.match(/##\s*상황별 갈래/g) || []).length === 1, '상황별 갈래 절 하나')
   const body = entryBody()
   assert.ok(body.includes('고쳐 달라고 했는가'), '판단 기준이 의도 기준')
-  assert.ok(body.includes('planning-korean-writing'), '기획 스킬 인계 갈래')
   assert.ok(body.indexOf('판단 순서') < body.indexOf('- **딸려 온 텍스트'), '순서가 갈래보다 앞')
 })
 
-test('writing-korean: 쓰는 갈래와 기획 인계 갈래가 같은 기준으로 갈린다', () => {
+test('writing-korean: 갈래가 고치기와 새로 쓰기 둘로 닫힌다', () => {
   const body = entryBody()
-  assert.ok(body.includes('하나 이하일 때'), '쓰는 갈래 조건')
-  assert.ok(body.includes('둘 이상이 안 드러날 때'), '기획 인계 조건')
-  assert.ok(body.includes('핵심 메시지'), '기획 스킬 게이트와 같은 3항목')
+  assert.ok(body.includes('- **딸려 온 텍스트를 고쳐 달라고 했을 때**'), '고치는 갈래')
+  assert.ok(body.includes('- **새로 쓸 때**'), '쓰는 갈래')
+  assert.ok(!body.includes('planning-korean-writing'), '삭제된 기획 스킬로 인계하지 않는다')
 })
 
 test('writing-korean: 고치는 갈래가 보존 의무와 출력 계약을 진다', () => {
