@@ -19,7 +19,7 @@ test('exit 0 + stdout에 Rule 1 규칙을 주입한다', () => {
   assert.ok(r.stdout.includes('[korean-writing]'), '식별 프리픽스')
 })
 
-test('S1_PATTERNS 4종 이름을 모두 담는다 (SoT 파생)', () => {
+test('S1_PATTERNS 이름을 모두 담는다 (SoT 파생, 개수 비의존)', () => {
   const r = run()
   for (const p of S1_PATTERNS) {
     assert.ok(r.stdout.includes(p.name), `주입에 "${p.name}" 포함`)

@@ -49,11 +49,17 @@ test('writing-korean: 4단계가 MQM 분류를 교정 동작에 배정한다', (
   assert.ok(body.includes('교정 동작'), '분류마다 처방이 붙는다')
 })
 
-test('writing-korean: 결정론 규칙 4종을 규칙으로 명시', () => {
+test('writing-korean: 결정론 규칙 3종을 규칙으로 명시', () => {
   assert.ok(/em dash/i.test(skill), 'em dash 금지')
   assert.ok(skill.includes('이모지'), '이모지 금지')
   assert.ok(skill.includes('세미콜론'), '세미콜론 금지')
-  assert.ok(skill.includes('이중 피동'), '이중 피동 금지')
+})
+
+test('writing-korean: Rule 1이 표기 체계 층위임을 밝힌다 (형태론 배제 근거)', () => {
+  const start = skill.indexOf('## Rule 1.')
+  const body = skill.slice(start, skill.indexOf('\n## ', start + 1))
+  assert.ok(body.includes('표기 체계 층위'), '게이트 자격 기준')
+  assert.ok(body.includes('형태론 층위를 넣지 마라'), '재추가 방지 규정')
 })
 
 test('writing-korean: Rule 1이 코드와의 동기화 계약을 밝힌다', () => {

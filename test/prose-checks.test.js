@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { detectS1, proseScore, stripExempt, longSentences } from '../lib/prose-checks.js'
+import { S1_PATTERNS, detectS1, proseScore, stripExempt, longSentences } from '../lib/prose-checks.js'
 
 test('detectS1 flags em-dash and emoji', () => {
   const ids = detectS1('이것은 — 삽입구 🚀 입니다').map(x => x.id)
@@ -8,8 +8,8 @@ test('detectS1 flags em-dash and emoji', () => {
   assert.ok(ids.includes('emoji'))
 })
 
-test('detectS1 flags double passive', () => {
-  assert.ok(detectS1('이 값은 판단되어진다').some(x => x.id === 'double-passive'))
+test('결정론 규칙은 표기 체계 3종뿐이다 (형태론 층위 없음)', () => {
+  assert.deepEqual(S1_PATTERNS.map(p => p.id), ['em-dash', 'emoji', 'semicolon'])
 })
 
 test('stripExempt removes blockquotes (인용 원문 보존)', () => {
@@ -33,16 +33,21 @@ test('semicolons inside code are not flagged', () => {
   assert.equal(proseScore('설명입니다.\n```js\nconst a = 1;\n```\n').clean, true)
 })
 
-// ── 이중피동 확장: 신문 말뭉치 빈출형(보여지다·잊혀지다 등 -여/혀/려/겨지다 계열) ──
-test('detectS1 flags contracted double passives (보여지다/잊혀지다 family)', () => {
-  for (const s of ['그 결과가 보여진다', '이름이 잊혀졌다', '글이 쓰여진 방식', '문이 닫혀질 것이다', '책임이 넘겨진다']) {
-    assert.ok(detectS1(s).some(x => x.id === 'double-passive'), `미검출: ${s}`)
+// ── v3.0.0: 이중 피동을 게이트에서 뺐다 ──
+// 정규식이 피동 어간과 사동 어간을 구분하지 못해 정상 단일 피동을 잡았고, 배격론의 1차 출처도
+// 확보되지 않았다. 근거는 references/theory-korean.md의 「이중 피동을 게이트에서 뺀 이유」.
+test('정상 단일 피동을 위반으로 잡지 않는다 (사동 어간 오탐 회귀)', () => {
+  for (const s of [
+    '원인이 밝혀진다', '널리 알려진 사실이다', '파일이 옮겨진다',
+    '도형이 그려진다', '범위가 좁혀진다', '정설로 여겨진다', '시야가 가려진다',
+  ]) {
+    assert.equal(detectS1(s).length, 0, `오검출: ${s}`)
   }
 })
 
-test('detectS1 does NOT flag the noun 여지 or acceptable single -어지다', () => {
-  for (const s of ['선택의 여지가 없다', '여지없이 거절했다', '합의가 이루어졌다', '제품이 만들어진다', '결론이 만져지듯 뚜렷하다']) {
-    assert.equal(detectS1(s).some(x => x.id === 'double-passive'), false, `오검출: ${s}`)
+test('규범 논쟁이 있는 형태도 게이트가 막지 않는다', () => {
+  for (const s of ['이 값은 판단되어진다', '그 결과가 보여진다', '이름이 잊혀졌다']) {
+    assert.equal(detectS1(s).length, 0, `게이트 대상 아님: ${s}`)
   }
 })
 
