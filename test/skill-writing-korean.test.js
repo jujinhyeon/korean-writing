@@ -59,7 +59,7 @@ test('writing-korean: Rule 1이 표기 체계 층위임을 밝힌다 (형태론 
   const start = skill.indexOf('## Rule 1.')
   const body = skill.slice(start, skill.indexOf('\n## ', start + 1))
   assert.ok(body.includes('표기 체계 층위'), '게이트 자격 기준')
-  assert.ok(body.includes('형태론 층위를 넣지 마라'), '재추가 방지 규정')
+  assert.ok(body.includes('형태론 층위를 넣지 않는다'), '재추가 방지 규정')
 })
 
 test('writing-korean: Rule 1이 코드와의 동기화 계약을 밝힌다', () => {
