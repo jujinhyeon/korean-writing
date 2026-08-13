@@ -5,7 +5,9 @@ import { readFileSync } from 'node:fs'
 test('plugin.json is valid JSON and names the plugin', () => {
   const p = JSON.parse(readFileSync(new URL('../.claude-plugin/plugin.json', import.meta.url), 'utf8'))
   assert.equal(p.name, 'korean-writing')
-  assert.equal(p.version, '3.0.0')
+  // 버전 값은 리터럴로 박지 않는다. 범프마다 테스트를 고쳐야 하는 4번째 동기화 지점이 된다.
+  // 실제 불변식(plugin.json이 SoT, package.json이 미러)은 아래 테스트가 검사한다.
+  assert.match(p.version, /^\d+\.\d+\.\d+$/, 'version is semver')
   assert.ok(p.description, 'description present')
   // hooks/hooks.json은 기본 위치라 자동 발견된다. plugin.json에 또 선언하면
   // 같은 파일을 두 번 로드해 "Duplicate hooks file" 로드 에러가 난다 → 선언 금지.

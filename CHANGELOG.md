@@ -10,6 +10,53 @@
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-08-13
+
+Rule 1을 "한 번만 나와도 AI 티가 확정되는 패턴"이라고 적어 왔다.
+근거 없는 단정이었다.
+인간이 쓴 글에도 세미콜론과 em dash는 나온다.
+이 플러그인은 그 빈도를 측정한 적이 없다.
+Rule 1은 언어 보편의 문체 판정이 아니라 이 플러그인이 기계 검사 대상으로 고른 표기 패턴이다.
+문서와 주입 문구를 그렇게 고쳤다.
+훅의 검사 대상과 동작은 그대로다.
+
+문서 서식도 지침에 맞췄다.
+종결 방식, 한 줄에 한 문장, 불릿 용도를 정리하고 다이어그램을 더했다.
+
+### Added
+- README와 SKILL.md에 Mermaid 다이어그램.
+  훅 3종의 발동 시점과 판정 절차 0~4단계의 분기를 나타낸다.
+  2단계에서 걸린 표현이 3단계를 통과하는 갈래도 여기서 드러난다.
+- `test/slop-documentation.test.js`.
+  Rule 1의 한정 설명이 README, 스킬, 주입 문자열 세 곳에 있는지 검사한다.
+  제거 대상 단정문이 그 세 곳에 없는지도 검사한다.
+  갭 심사를 조사 이력으로 설명하는지도 함께 본다.
+- `docs/specs/SPEC-0002-ai-slop-documentation.md`.
+  이번 교정의 범위, 제외 범위, 완료 판정을 담았다.
+- `AGENTS.md`.
+  프로젝트 에이전트 지침을 이 파일로 옮기고 `CLAUDE.md`는 참조만 한다.
+
+### Changed
+- Rule 1 설명을 플러그인의 기계 검사 정책으로 한정했다.
+  "AI 티가 확정"과 "오탐이 구조적으로 0에 수렴"을 README, SKILL.md, `hooks/inject-rules.mjs`에서 뺐다.
+- 다루는 범위를 출발어 간섭으로 명시했다.
+  출력 패턴으로 간섭을 판단하되 실제 출발어를 확정하지는 않는다고 적었다.
+  출발어 간섭으로 설명할 수 없는 일반 생성 결함은 이 플러그인의 평가 범위 밖이라고 적었다.
+- 갭 심사를 역사 기록으로 표기했다.
+  A-8 이중 피동 행과 수입 결과 요약에 당시 상태와 v3.0.0 제거 사실을 병기했다.
+- 문서 종결을 "~한다"로 통일했다.
+  README의 존댓말 36곳과 SKILL.md의 명령형 6곳을 바꿨다.
+- SKILL.md의 Rule 2~Rule 4 「처방」을 불릿에서 평서문으로 풀었다.
+  「경계가 헷갈리는 지점」의 세 항목은 소제목으로 올렸고 3단계 판정 예시는 표로 바꿨다.
+- 한 줄에 한 문장으로 맞췄다.
+  README, CONTRIBUTING.md, SKILL.md, SPEC-0002에서 한 줄에 여러 문장이 몰린 곳과 하드랩을 정리했다.
+
+### Fixed
+- CONTRIBUTING.md의 조사 오타.
+  "결정론 규칙로"를 "결정론 규칙으로"로 고쳤다.
+- README의 판정 절차 표에서 "용어를 남길 자리"를 "곳"으로 바꿨다.
+  스킬 3단계가 "자리"를 곳·지점·경우로 바꾸라고 규정하는데 README가 그것을 어기고 있었다.
+
 ## [3.0.0] - 2026-08-10
 
 규칙이 목록이라 목록 밖을 못 잡았다. 블랙리스트에 동사를 더할수록 한국어 고유 은유("쌓다",
@@ -385,7 +432,8 @@ SessionStart 주입을 받지 않는다. 그 구멍을 SubagentStart로 막고, 
 - `/korean-docs` 워크플로우, 리서치·사실검증·문체교정·자연스러움 검증 파이프라인
 - `write-korean-docs` pre-flight 스킬(트리거·비용 경고)
 
-[Unreleased]: https://github.com/HarryJhin/korean-writing/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/HarryJhin/korean-writing/compare/v3.0.1...HEAD
+[3.0.1]: https://github.com/HarryJhin/korean-writing/compare/v3.0.0...v3.0.1
 [1.1.0]: https://github.com/HarryJhin/korean-writing/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/HarryJhin/korean-writing/compare/v0.5.0...v1.0.0
 [0.1.3]: https://github.com/HarryJhin/korean-docs/compare/v0.1.2...v0.1.3
