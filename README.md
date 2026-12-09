@@ -1,7 +1,7 @@
 # korean-writing
 
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=claudecode&logoColor=white)](#설치)
-[![version](https://img.shields.io/github/v/tag/HarryJhin/korean-writing?label=version&color=1f6feb)](./CHANGELOG.md)
+[![version](https://img.shields.io/github/v/tag/jujinhyeon/korean-writing?label=version&color=1f6feb)](./CHANGELOG.md)
 [![license MIT](https://img.shields.io/badge/license-MIT-1f6feb)](./LICENSE)
 [![Node 24](https://img.shields.io/badge/node-24-3c873a)](./.nvmrc)
 
@@ -60,7 +60,7 @@ korean-writing은 판정 절차로 이런 패턴을 검토한다.
 ## 설치
 
 ```bash
-claude plugin marketplace add HarryJhin/korean-writing
+claude plugin marketplace add jujinhyeon/korean-writing
 claude plugin install korean-writing@korean-writing-marketplace
 ```
 
@@ -76,7 +76,7 @@ claude plugin marketplace update korean-writing-marketplace
 
 카탈로그를 캐시하므로 새 버전을 받으려면 갱신해야 한다.
 세션에서는 같은 명령을 실행한 뒤 `/reload-plugins`로 재시작 없이 적용한다.
-설치는 repo 이름인 `HarryJhin/korean-writing`으로 한다.
+설치는 repo 이름인 `jujinhyeon/korean-writing`으로 한다.
 업데이트는 마켓플레이스 이름인 `korean-writing-marketplace`으로 한다.
 새 버전은 `plugin.json`의 `version`을 올렸을 때만 배포한다.
 

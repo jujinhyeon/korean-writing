@@ -353,7 +353,7 @@ AI슬롭과 글 구성과 서식 규칙을 폐기하고 출발어 간섭 계열�
 - INSTALL.md. 표준 플러그인 설치로 단순해져 README로 통합.
 
 ### Migration
-- 기존 korean-docs 설치자는 재설치가 필요하다: `claude plugin marketplace add HarryJhin/korean-writing` 후 `claude plugin install korean-writing@korean-writing-marketplace`. (구 마켓은 `claude plugin marketplace rm korean-docs-marketplace`로 제거)
+- 기존 korean-docs 설치자는 재설치가 필요하다: `claude plugin marketplace add jujinhyeon/korean-writing` 후 `claude plugin install korean-writing@korean-writing-marketplace`. (구 마켓은 `claude plugin marketplace rm korean-docs-marketplace`로 제거)
 - `~/.claude/workflows/korean-docs.js`는 더 이상 관리되지 않는다.
   수동 삭제를 권장한다.
 
@@ -481,12 +481,12 @@ AI슬롭과 글 구성과 서식 규칙을 폐기하고 출발어 간섭 계열�
 - `/korean-docs` 워크플로우, 리서치·사실검증·문체교정·자연스러움 검증 파이프라인
 - `write-korean-docs` pre-flight 스킬(트리거·비용 경고)
 
-[Unreleased]: https://github.com/HarryJhin/korean-writing/compare/v3.0.2...HEAD
-[3.0.2]: https://github.com/HarryJhin/korean-writing/compare/v3.0.1...v3.0.2
-[3.0.1]: https://github.com/HarryJhin/korean-writing/compare/v3.0.0...v3.0.1
-[1.1.0]: https://github.com/HarryJhin/korean-writing/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/HarryJhin/korean-writing/compare/v0.5.0...v1.0.0
-[0.1.3]: https://github.com/HarryJhin/korean-docs/compare/v0.1.2...v0.1.3
-[0.1.2]: https://github.com/HarryJhin/korean-docs/compare/v0.1.1...v0.1.2
-[0.1.1]: https://github.com/HarryJhin/korean-docs/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/HarryJhin/korean-docs/releases/tag/v0.1.0
+[Unreleased]: https://github.com/jujinhyeon/korean-writing/compare/v3.0.2...HEAD
+[3.0.2]: https://github.com/jujinhyeon/korean-writing/compare/v3.0.1...v3.0.2
+[3.0.1]: https://github.com/jujinhyeon/korean-writing/compare/v3.0.0...v3.0.1
+[1.1.0]: https://github.com/jujinhyeon/korean-writing/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/jujinhyeon/korean-writing/compare/v0.5.0...v1.0.0
+[0.1.3]: https://github.com/jujinhyeon/korean-docs/compare/v0.1.2...v0.1.3
+[0.1.2]: https://github.com/jujinhyeon/korean-docs/compare/v0.1.1...v0.1.2
+[0.1.1]: https://github.com/jujinhyeon/korean-docs/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/jujinhyeon/korean-docs/releases/tag/v0.1.0
