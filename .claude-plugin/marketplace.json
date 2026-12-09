@@ -1,7 +1,7 @@
 {
   "name": "korean-writing-marketplace",
   "description": "한국어 글쓰기 지침 스킬과 문체 검사 훅을 배포하는 마켓플레이스.",
-  "owner": { "name": "HarryJhin", "url": "https://github.com/HarryJhin" },
+  "owner": { "name": "HarryJhin", "url": "https://github.com/jujinhyeon" },
   "plugins": [
     {
       "name": "korean-writing",
